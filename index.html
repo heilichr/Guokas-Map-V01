@@ -114,9 +114,46 @@ const liveParcelsLayer =
 'https://gis.co.waushara.wi.us/arcgis/rest/services/TaxParcelViewer_Parcels/MapServer/0',
 
         style: function () {
-    return parcelsStyle;
-}
+            return parcelsStyle;
+        }
+
     });
+
+liveParcelsLayer.bindPopup(function(layer){
+
+    const p = layer.feature.properties;
+
+    return `
+        <b>Owner:</b><br>
+        ${p.OWNER_NAME_FULL || 'N/A'}
+
+        <br><br>
+
+        <b>Parcel ID:</b><br>
+        ${p.PIN_CHAR || 'N/A'}
+
+        <br><br>
+
+        <b>Address:</b><br>
+        ${p.PROPERTY_ADDRESS || 'N/A'}
+
+        <br><br>
+
+        <b>Municipality:</b><br>
+        ${p.MUNICIPALITY_NAME || 'N/A'}
+
+        <br><br>
+
+        <b>GIS Acres:</b><br>
+        ${p.GIS_ACRE || 'N/A'}
+
+        <br><br>
+
+        <b>Deeded Acres:</b><br>
+        ${p.DEEDED_ACRES || 'N/A'}
+    `;
+});
+     
 const gpsLayer=L.layerGroup(); 
 const recordedTrailsLayer=L.layerGroup(); let liveTrail = null;
 const scoutingPinsLayer=L.layerGroup();
