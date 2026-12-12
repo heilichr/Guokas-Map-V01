@@ -114,18 +114,8 @@ const liveParcelsLayer =
 'https://gis.co.waushara.wi.us/arcgis/rest/services/TaxParcelViewer_Parcels/MapServer/0',
 
         style: function () {
-
-            return {
-
-                color: '#00ffff',
-                weight: 2,
-                opacity: 1,
-                fillOpacity: 0
-
-            };
-
-        }
-
+    return parcelsStyle;
+}
     });
 const gpsLayer=L.layerGroup(); 
 const recordedTrailsLayer=L.layerGroup(); let liveTrail = null;
